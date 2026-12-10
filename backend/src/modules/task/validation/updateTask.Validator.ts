@@ -2,10 +2,10 @@ import {checkSchema} from "express-validator";
 export const updateTaskValidator=checkSchema({
     _id:{
         in:["body"],
-        notEmpty:true,
-        errorMessage:"Task ID is required",
+          exists: { errorMessage: "Task ID is required", bail: true },
+         notEmpty: { errorMessage: "Task ID is required", bail: true },
         isMongoId:true, 
-    },
+    },   
     title:{
         in:["body"],
         optional:true,

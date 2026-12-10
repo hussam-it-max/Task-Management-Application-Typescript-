@@ -1,7 +1,15 @@
 import {Model,model,Schema} from 'mongoose';
 import {ITask} from  "./task.interface.js"
+import { transpileModule } from 'typescript';
 
 const taskSchema: Schema<ITask>=new Schema({
+    owner:{
+        type:Schema.Types.ObjectId,
+        ref:"User",
+        required:true,
+        index:true,
+
+    },
     title:{
         type:String,
         required:true,
@@ -26,6 +34,8 @@ const taskSchema: Schema<ITask>=new Schema({
             type:Date,
             required:[true,'Due date is required']
         }
+        
+
 
 },
 {timestamps:true}

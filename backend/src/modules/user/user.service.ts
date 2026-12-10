@@ -2,6 +2,7 @@ import { injectable } from "inversify";
 import {Model} from "mongoose";
 import User from './user.model.js';
 import { RegisterInput,IUser } from "./user.interface.js";
+@injectable()
 export class UserService{
     private userModel:Model<IUser>=User;
    

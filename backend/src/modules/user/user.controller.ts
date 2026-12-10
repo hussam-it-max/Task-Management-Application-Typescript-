@@ -31,7 +31,7 @@ export class UserController{
     }
     public logIn=async(req:Request,res:Response):Promise<void>=>{
         try{
-            const loginData:LoginInput=matchedData(req.body);
+            const loginData:LoginInput=matchedData(req);
             const {user,token}=await this.userProvider.login(loginData);
             res.cookie(AUTH_COOKIE_NAME,token,authCookieOptions);
             res.status(StatusCodes.OK).json({user});
