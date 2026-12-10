@@ -1,5 +1,5 @@
 import Task from "./task.model.js";
-import {ITask,PartialITaskWithId,filteringOptions,PaginatedTasks} from "./task.interface.js";
+import {ITask,UpdateTaskInput,filteringOptions,PaginatedTasks,NewTask} from "./task.interface.js";
 import {Model} from "mongoose";
 import {injectable} from "inversify";
 import {HydratedDocument} from "mongoose";
@@ -9,13 +9,14 @@ import {HydratedDocument} from "mongoose";
 @injectable()
 export class TaskService{
     private taskModel: Model<ITask>=Task;
-    public async createTask(taskDate:ITask):Promise< HydratedDocument<ITask>>{
+    public async createTask(taskDate:NewTask):Promise< HydratedDocument<ITask>>{
         const task=await new this.taskModel(taskDate).save();
         return task;
     }
-    public async getAllTasks(options:filteringOptions):Promise<PaginatedTasks>{
+    public async getAllTasks(options:filteringOptions,ownerId:string):Promise<PaginatedTasks>{
         const {limit,page,order,status,priority}=options;
         const filter={
+            owner:ownerId,
             ...(status&&{status}),
             ...(priority&&{priority}),
         };
@@ -23,7 +24,10 @@ export class TaskService{
 
 
         const [tasks,totalTasks]=await Promise.all([
-            this.taskModel.find(filter).skip(skip).limit(options.limit),
+            this.taskModel.find(filter)
+            .sort({createdAt:order==="asc"?1:-1})
+            .skip(skip)
+            .limit(options.limit),
             this.taskModel.countDocuments(filter)
         ]);
         const totalPages=Math.ceil(totalTasks/options.limit);
@@ -31,12 +35,13 @@ export class TaskService{
         
         
     }
-    public async getTaskById(taskId:string):Promise<HydratedDocument<ITask> | null>{
-        const task=await this.taskModel.findById(taskId);
+    public async getTaskById(taskId:string,ownerId:string):Promise<HydratedDocument<ITask> | null>{
+        const task=await this.taskModel.findOne({_id:taskId,owner:ownerId});
         return task;
     }
-    public async updateTask(taskDate:PartialITaskWithId):Promise<HydratedDocument<ITask> | null>{
-        const task=await this.taskModel.findByIdAndUpdate(taskDate._id, taskDate, { new: true });
+    public async updateTask(taskData:UpdateTaskInput,ownerId:string):Promise<HydratedDocument<ITask> | null>{
+        const { _id, title, description, status, priority, dueDate } = taskData;
+        const task=await this.taskModel.findOneAndUpdate({_id,owner:ownerId}, {title,description,status,priority,dueDate},  { returnDocument: "after", runValidators: true });
         return task;
     }
 

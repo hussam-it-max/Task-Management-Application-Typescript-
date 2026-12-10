@@ -1,20 +1,23 @@
-import { HydratedDocument } from "mongoose";
+import { HydratedDocument,Types } from "mongoose";
 
 export interface ITask{
     title:string;
     description:string;
-    status:'todo'|'inprogress'|'completed';
+    status:'todo'|'inProgress'|'completed';
     priority:'low'|'medium'|'high';
     dueDate:Date;
+    owner:Types.ObjectId;
 }
-export interface PartialITaskWithId extends Partial<ITask>{
+export type CreateTaskInput = Omit<ITask, "owner" | "status" | "priority"> &
+  Partial<Pick<ITask, "status" | "priority">>;
+  export interface UpdateTaskInput extends Partial<Omit<ITask,"owner">>{
     _id:string;
 }
 export interface filteringOptions {
         limit:number;
         page:number;
         order:'desc'|'asc';
-        status?:"todo"|"inprogress"|"completed";
+        status?:"todo"|"inProgress"|"completed";
         priority?:"low"|"medium"|"high";
     }
 export interface PaginatedTasks{
@@ -24,5 +27,6 @@ export interface PaginatedTasks{
         totalPages:number;
         limit:number;
     };
+    export type NewTask=CreateTaskInput & {owner:Types.ObjectId};
 
 

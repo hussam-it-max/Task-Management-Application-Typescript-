@@ -2,6 +2,7 @@ import {checkSchema} from "express-validator";
 export const createTaskValidator=checkSchema({
     title:{
         in:["body"],
+        exists: { errorMessage: "Title is required", bail: true },
         isString:{errorMessage:"Title must be a string",bail:true},
         trim:true,
         notEmpty:{ errorMessage: "Title is required" },
@@ -12,7 +13,8 @@ export const createTaskValidator=checkSchema({
     },
     description:{
         in:["body"],
-        isString:{errorMessage:"Title must be a string",bail:true},
+        exists: { errorMessage: "Description is required", bail: true },
+        isString:{errorMessage:"Description must be a string",bail:true},
         trim:true,
         notEmpty:{errorMessage:"Description  must be a string",bail:true},      
     },
@@ -34,6 +36,7 @@ export const createTaskValidator=checkSchema({
     },
     dueDate:{
         in:["body"],
+        exists: { errorMessage: "Due date is required", bail: true },
         notEmpty:true,
         errorMessage:"Due date must be a valid ISO8601 string",
         isISO8601:true,
