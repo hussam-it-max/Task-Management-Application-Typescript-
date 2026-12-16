@@ -1,10 +1,12 @@
-import {Navigate,Route,Routes} from "react-router";
+import {Route,Routes} from "react-router";
 import {LoginPage} from "./features/auth/LoginPage";
 import { RegisterPage } from "./features/auth/RegisterPage";
 import { TaskListPage } from "./features/tasks/TaskListPage";
 import { TaskDetailPage } from "./features/tasks/TaskDetailPage";
 import { ProtectedRoute } from "./routes/protectedRoute"
 import { NotFoundPage } from "./routes/NotFoundPage";
+import {LandingPage} from "./features/landing/LandingPage";
+
 
 
 
@@ -22,7 +24,7 @@ function App() {
         <Route path="/tasks/:id" element={<TaskDetailPage />} />
       </Route>
 
-      <Route path="/" element={<Navigate to="/tasks" replace />} />
+      <Route path="/" element={< LandingPage />} />
       <Route path="*" element={<NotFoundPage />} />
 
     </Routes>

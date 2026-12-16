@@ -2,9 +2,8 @@ import type { ComponentPropsWithoutRef } from "react";
 import { Link, type LinkProps } from "react-router";
 import styles from "./Button.module.css";
 
-type Variant = "primary" | "outline" | "mono";
+type Variant = "primary" | "outline" | "mono" | "dark" | "outlineDark";
 type Size = "normal" | "large";
-
 type StyleProps = {
   variant?: Variant;
   size?: Size;

@@ -1,0 +1,59 @@
+.key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 210px;
+  transform-origin: top center; /* swing around the top of the lanyard */
+  animation: swing 3.2s ease-in-out infinite alternate;
+}
+
+/* Stop swinging when the user wants to click or uses the keyboard */
+.key:hover,
+.key:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+.lanyard {
+  width: 3px;
+  height: var(--lanyard-length, 60px);
+  background: repeating-linear-gradient(var(--color-signal) 0 8px, var(--color-bg) 8px 12px);
+}
+
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* The small slot at the top of the key card */
+.slot {
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--color-bg);
+}
+/* For light surfaces, like the LaunchKey card */

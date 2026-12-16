@@ -64,3 +64,19 @@
   padding: 18px 32px;
   font-size: 18px;
 }
+/* For light surfaces, like the LaunchKey card */
+.dark {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.outlineDark {
+  background-color: transparent;
+  border-color: var(--color-bg);
+  color: var(--color-bg);
+}
+
+.outlineDark:hover {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}

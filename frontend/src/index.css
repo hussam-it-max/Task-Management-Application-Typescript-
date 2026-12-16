@@ -10,7 +10,9 @@
   --color-signal: #ff5a1f;   /* orange: main action, urgent, high priority */
   --color-go: #7cffb2;       /* green: done, "all systems go" */
   --color-medium: #ffc93c;   /* yellow: medium priority */
-
+  /* Page layout */
+  --page-max: 1360px;
+  --page-gutter: clamp(16px, 4vw, 56px);
   /* Fonts */
   --font-display: "Unbounded", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
