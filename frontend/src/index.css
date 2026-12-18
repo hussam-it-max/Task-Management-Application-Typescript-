@@ -66,3 +66,12 @@ button {
     transition: none !important;
   }
 }
+
+html {
+  scroll-behavior: auto;
+}
+
+/* Leave some space above a section when you jump to it */
+section[id] {
+  scroll-margin-top: var(--space-6);
+}

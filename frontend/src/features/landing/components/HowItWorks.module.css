@@ -1,0 +1,67 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(36px, 4.6vw, 60px);
+  letter-spacing: -0.02em;
+}
+
+.dots {
+  color: var(--color-signal);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+}
+
+.number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1;
+  color: rgba(242, 239, 232, 0.25);
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.stepText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* The last step, "1", is liftoff: lit up in orange */
+.liftoff {
+  border-color: var(--color-signal);
+  background-color: rgba(255, 90, 31, 0.08);
+}
+
+.liftoff .number {
+  color: var(--color-signal);
+}

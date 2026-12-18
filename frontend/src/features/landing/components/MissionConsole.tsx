@@ -1,9 +1,17 @@
+import { useState } from "react";
+import { Button } from "../../../component/Button/Button";
+import { CountdownClock } from "../../../component/CountdownClock/CountdownClock";
 import { demoMissions, demoStages } from "../demoMission";
 import styles from "./MissionConsole.module.css";
 
 export function MissionConsole() {
-  const mission = demoMissions[0];
+  const [missionIndex, setMissionIndex] = useState(0);
+  const mission = demoMissions[missionIndex];
   if (!mission) return null;
+
+  const showNextMission = () => {
+    setMissionIndex((current) => (current + 1) % demoMissions.length);
+  };
 
   return (
     <section className={styles.console} aria-label="Example mission">
@@ -14,11 +22,11 @@ export function MissionConsole() {
 
       <div className={styles.countdown}>
         <span className={styles.tminus}>T-MINUS</span>
-        <span className={styles.clock}>03:12:45</span>
+        <CountdownClock key={mission.id} seconds={mission.secondsLeft} loop className={styles.clock} />
         <span className={styles.missionTitle}>{mission.title}</span>
       </div>
 
-      <ul className={styles.stages}>
+        <ul className={styles.stages}>
         {demoStages.map((stage) => (
           <li key={stage.label} className={styles.stage}>
             <span className={styles.stageLabel}>{stage.label}</span>
@@ -29,6 +37,10 @@ export function MissionConsole() {
           </li>
         ))}
       </ul>
+
+      <Button variant="mono" onClick={showNextMission} className={styles.next}>
+        NEXT MISSION →
+      </Button>
     </section>
   );
 }
