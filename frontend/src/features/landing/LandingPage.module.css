@@ -16,8 +16,8 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: clamp(64px, 8vw, 120px);
-  margin-top: var(--space-4);
+  gap: clamp(56px, 7vw, 96px);
+  margin-top: var(--space-2);
 }
 
 /* On phones there's no room for a hanging key next to the logo.

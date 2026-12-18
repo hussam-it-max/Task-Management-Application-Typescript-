@@ -3,7 +3,6 @@ import { LaunchKey } from "../../component/LunchKey/LaunchKey";
 import { LandingHeader } from "./components/landingHeader";
 import { Hero } from "./components/Hero";
 import { CallToAction } from "./components/CallToAtion";
-import { FeatureList } from "./components/FeatureList";
 import { HowItWorks } from "./components/HowItWorks";
 import styles from "./LandingPage.module.css";
 
@@ -17,7 +16,6 @@ export function LandingPage() {
       <LandingHeader />
       <main className={styles.main}>
         <Hero />
-        <FeatureList/>
         <HowItWorks/>
         <CallToAction/>
       </main>

@@ -1,6 +1,7 @@
 import { ButtonLink } from "../../../component/Button/Button";
 import { MissionConsole } from "./MissionConsole";
 import styles from "./Hero.module.css";
+import { FeatureList } from "./FeatureList";
 
 export function Hero() {
   return (
@@ -28,6 +29,10 @@ export function Hero() {
       <div className={styles.visual}>
         <MissionConsole />
       </div>
+       <div className={styles.features}>
+        <FeatureList />
+      </div>
+
     </section>
   );
 }

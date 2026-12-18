@@ -9,9 +9,12 @@ const steps = [
 export function HowItWorks() {
   return (
     <section id="how" className={styles.section} aria-labelledby="how-title">
-      <h2 id="how-title" className={styles.title}>
-        How it works: 3, 2, 1<span className={styles.dots}>…</span>
-      </h2>
+  <h2 id="how-title" className={styles.title}>
+  How it works:{" "}
+  <span className={styles.nowrap}>
+    3, 2, 1<span className={styles.dots}>…</span>
+  </span>
+</h2>
       <ol className={styles.steps}>
         {steps.map((step) => (
           <li key={step.number} className={`${styles.step} ${step.number === 1 ? styles.liftoff : ""}`}>

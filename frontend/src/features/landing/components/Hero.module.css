@@ -2,10 +2,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-6);
-  align-items: center;
-  min-height: calc(100vh - 140px); /* the first screen, minus the header */
-}
+  align-items: flex-start;
+  padding-block: clamp(24px, 4vh, 56px) 0;
 
+}
 .text {
   flex: 1 1 440px;
   min-width: 0;
@@ -69,6 +69,12 @@
   .text {
     padding-top: 0;
   }
-
-  
+}
+.features {
+  flex-basis: 100%; /* always its own row, under text and console */
+}
+@media (min-width: 1100px) {
+  .visual {
+    padding-top: 140px; /* room for the hanging launch key */
+  }
 }
