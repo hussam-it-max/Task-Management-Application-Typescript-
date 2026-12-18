@@ -1,0 +1,68 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  align-items: center;
+  padding-right: 240px; /* keep the header clear of the hanging key */
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-go);
+}
+
+.light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-go);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-block;
+  padding: 12px 0; /* bigger tap area */
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .header {
+    padding-right: 0; /* the key is hidden on phones */
+  }
+}

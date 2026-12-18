@@ -14,4 +14,5 @@ function requireEnv(name: string): string {
 export const env = {
   JWT_SECRET: requireEnv("JWT_SECRET"),
   MONGO_URI: requireEnv("MONGODB_URI"),
+  CLIENT_URL:requireEnv("CLIENT_URL"),
 };

@@ -1,0 +1,80 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  align-items: flex-start;
+  padding-block: clamp(24px, 4vh, 56px) 0;
+
+}
+.text {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: var(--space-6);
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--color-signal);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(44px, 7.2vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.dot {
+  color: var(--color-signal);
+}
+
+.intro {
+  margin: 0;
+  max-width: 500px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.visual {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: auto;
+    gap: var(--space-4);
+  }
+
+  .text {
+    padding-top: 0;
+  }
+}
+.features {
+  flex-basis: 100%; /* always its own row, under text and console */
+}
+@media (min-width: 1100px) {
+  .visual {
+    padding-top: 140px; /* room for the hanging launch key */
+  }
+}

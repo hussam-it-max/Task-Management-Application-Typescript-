@@ -1,0 +1,29 @@
+.page {
+  position: relative; /* the key is positioned inside the page */
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 28px var(--page-gutter) 72px;
+}
+
+.key {
+  --lanyard-length: 96px;
+  position: absolute;
+  top: 0; /* the rope starts at the very top edge */
+  right: var(--page-gutter);
+  z-index: 2;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 7vw, 96px);
+  margin-top: var(--space-2);
+}
+
+/* On phones there's no room for a hanging key next to the logo.
+   The hero already has "Create account" and "Log in", so we hide it. */
+@media (max-width: 720px) {
+  .key {
+    display: none;
+  }
+}

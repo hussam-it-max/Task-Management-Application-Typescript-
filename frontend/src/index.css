@@ -1,0 +1,77 @@
+
+
+:root {
+  /* Colors */
+  --color-bg: #07080d;
+  --color-surface: #0e1018;
+  --color-text: #f2efe8;
+  --color-muted: #b9b5ac;
+  --color-line: rgba(242, 239, 232, 0.25);
+  --color-signal: #ff5a1f;   /* orange: main action, urgent, high priority */
+  --color-go: #7cffb2;       /* green: done, "all systems go" */
+  --color-medium: #ffc93c;   /* yellow: medium priority */
+  /* Page layout */
+  --page-max: 1360px;
+  --page-gutter: clamp(16px, 4vw, 56px);
+  /* Fonts */
+  --font-display: "Unbounded", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Shape and spacing */
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Visible focus for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* Turn off all animations for users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+/* Leave some space above a section when you jump to it */
+section[id] {
+  scroll-margin-top: var(--space-6);
+}
