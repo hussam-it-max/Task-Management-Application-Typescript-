@@ -52,5 +52,26 @@ export class UserController{
         res.clearCookie(AUTH_COOKIE_NAME,clearAuthCookieOptions);
         res.status(StatusCodes.OK).json({message:"Logged out successfully"});
     }
+    public getMe=async (req:Request,res:Response):Promise<void>=>{
+        try{
+        const userId=req.userId;
+        if(!userId){
+            res.status(StatusCodes.UNAUTHORIZED).json({message:"Please log in "});
+            return;
+        }
+        const user=await this.userProvider.getCurrentUser(userId);
+        res.status(StatusCodes.OK).json({user});
+    }
+    catch(error){
+        if(error instanceof AppError){
+            if(error.statusCode===StatusCodes.UNAUTHORIZED){
+                res.clearCookie(AUTH_COOKIE_NAME,clearAuthCookieOptions);
+            }
+            res.status(error.statusCode).json({message:error.message});
+            return;
+        }
+res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({MESSAGE:"something went wrong"});
+    }
+}
 
 }

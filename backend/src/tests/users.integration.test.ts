@@ -57,3 +57,48 @@ describe("login user", () => {
     expect(response.body.message).toBe("Invalid email or password");
   });
 });
+
+
+describe("get current user", () => {
+  it("should return 200 and the user when logged in", async () => {
+    const agent = request.agent(app);
+    await agent
+      .post("/user/register")
+      .send({ username: "sam", email: "sam@example.com", password: "password123" });
+
+    const response = await agent.get("/user/me");
+
+    expect(response.status).toBe(200);
+    expect(response.body.user.email).toBe("sam@example.com");
+    expect(response.body.user.password).toBeUndefined();
+  });
+
+  it("should return 401 when there is no cookie", async () => {
+    const response = await request(app).get("/user/me");
+
+    expect(response.status).toBe(401);
+  });
+
+  it("should return 401 when the token is invalid", async () => {
+    const response = await request(app)
+      .get("/user/me")
+      .set("Cookie", "token=not-a-real-token");
+
+    expect(response.status).toBe(401);
+  });
+
+  it("should return 401 and clear the cookie when the user no longer exists", async () => {
+    const agent = request.agent(app);
+    await agent
+      .post("/user/register")
+      .send({ username: "gone", email: "gone@example.com", password: "password123" });
+    await User.deleteMany({});
+
+    const response = await agent.get("/user/me");
+
+    expect(response.status).toBe(401);
+    expect(response.headers["set-cookie"]).toEqual(
+      expect.arrayContaining([expect.stringContaining("token=;")])
+    );
+  });
+});

@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { StatusCodes } from "http-status-codes";
 import { UserService } from "./user.service.js";
-import { RegisterInput,SafeUser ,LoginInput} from "./user.interface.js";
+import { RegisterInput,SafeUser ,LoginInput, IUser} from "./user.interface.js";
 import { AppError } from "../../errors/app-error.js";
 import { STATUS_CODES } from "node:http";
 dotenv.config(); 
@@ -49,5 +49,14 @@ public async login(data:LoginInput):Promise<{user:SafeUser,token:string}>{
     const token=this.generateToken(user._id.toString());
     return({user:user.toJSON() as SafeUser,token});
 }
+public async getCurrentUser(id:string):Promise<SafeUser>{
+    const user=await this.userService.findById(id);
+    if(!user){
+        throw new AppError(StatusCodes.UNAUTHORIZED,"pleas log in")
+    }
+    return user.toJSON() as SafeUser;
+
+}
+
 
 }
