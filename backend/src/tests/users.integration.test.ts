@@ -3,6 +3,7 @@ import request from "supertest"
 import app from "../app.js";
 import User from "../modules/user/user.model.js";
 import mongoose from "mongoose";
+import { createLoggedInAgent } from "./auth.helper.js";
 
 describe("register user", () => {
   const validUser = { username: "hussam", email: "hussam@example.com", password: "hu123456" };
@@ -100,5 +101,31 @@ describe("get current user", () => {
     expect(response.headers["set-cookie"]).toEqual(
       expect.arrayContaining([expect.stringContaining("token=;")])
     );
+  });
+});
+
+describe("get session", () => {
+  it("should return 200 with user null when not logged in", async () => {
+    const response = await request(app).get("/user/session");
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ user: null });
+  });
+
+  it("should return 200 with user null when the token is invalid", async () => {
+    const response = await request(app).get("/user/session").set("Cookie", "token=not-a-real-token");
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ user: null });
+  });
+
+  it("should return 200 with the user when logged in", async () => {
+    const { agent } = await createLoggedInAgent("sam@example.com");
+
+    const response = await agent.get("/user/session");
+
+    expect(response.status).toBe(200);
+    expect(response.body.user.email).toBe("sam@example.com");
+    expect(response.body.user.password).toBeUndefined();
   });
 });

@@ -10,7 +10,7 @@ export function AuthProvider({children}:{children:ReactNode}){
 
     useEffect(()=>{
         let ignore=false;
-        authApi.getMe().then((me)=>{
+        authApi.getSession().then((me)=>{
             if(ignore) return;
             setUser(me);
             setStatus(me ? "authenticated" : "unauthenticated");

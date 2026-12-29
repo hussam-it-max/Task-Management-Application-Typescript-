@@ -1,22 +1,9 @@
-import { apiRequest,ApiError } from "../../api/client";
-import { authResponseSchema,type LoginInput,type RegisterInput,type User } from "./schemas";
+import { apiRequest } from "../../api/client";
+import { authResponseSchema,sessionResponseSchema,type LoginInput,type RegisterInput,type User } from "./schemas";
 
-export async function getMe():Promise<User|null>{
-    try{
-        const data=await apiRequest("/user/me");
-        return authResponseSchema.parse(data).user;
-        
-
-
-
-    }
-    catch(error){
-        if (error instanceof ApiError && error.status===401){
-            return null;
-        }
-        throw error;
-    
-    }
+export async function getSession(): Promise<User | null> {
+  const data = await apiRequest("/user/session");
+  return sessionResponseSchema.parse(data).user;
 }
 export async function login (input:LoginInput):Promise<User>{
     const data=await apiRequest('/user/login',{method:"POST",body:input});
@@ -30,6 +17,7 @@ export async function login (input:LoginInput):Promise<User>{
     export async function logout(): Promise<void> {
   await apiRequest("/user/logout", { method: "POST" });
 }
+
     
   
 

@@ -5,30 +5,35 @@ import { AUTH_COOKIE_NAME } from "../config/cookie.js";
 import {env} from "../config/env.js";
 
 
-export const authenticate=(req:Request,res:Response,next:NextFunction):void=>{
-    const token:unknown=req.cookies?.[AUTH_COOKIE_NAME];
-    if(typeof token !=="string" || token==""){
-        res.status(StatusCodes.UNAUTHORIZED).json({message:"pleas login"});
-        return;
-    }
-    try{
-        const secret=env.JWT_SECRET;
-  
-        const payload=jwt.verify(token,secret);
-        if(typeof payload ==="string" || typeof payload.sub!=="string"){
-            res.status(StatusCodes.UNAUTHORIZED).json({message:"authentication is required ,pleas log in to continue"});
-            return;
-        }
-        req.userId=payload.sub;
-        next();
+function getUserIdFromToken(req: Request): string | null {
+  const token: unknown = req.cookies?.[AUTH_COOKIE_NAME];
+  if (typeof token !== "string" || token === "") return null;
 
-
-
-    }
-    catch{
-        res.status(StatusCodes.UNAUTHORIZED).json({message:"authentication is required ,pleas log in to continue"});
-    }
-
-
-
+  try {
+    const payload = jwt.verify(token, env.JWT_SECRET, { algorithms: ["HS256"] });
+    if (typeof payload === "string" || typeof payload.sub !== "string") return null;
+    return payload.sub;
+  } catch {
+    return null;
+  }
 }
+
+// Protected routes: no valid token → 401
+export const authenticate = (req: Request, res: Response, next: NextFunction): void => {
+  const userId = getUserIdFromToken(req);
+  if (!userId) {
+    res.status(StatusCodes.UNAUTHORIZED).json({ message: "Please log in" });
+    return;
+  }
+  req.userId = userId;
+  next();
+};
+
+// Public routes that want to know the user if there is one
+export const optionalAuthenticate = (req: Request, _res: Response, next: NextFunction): void => {
+  const userId = getUserIdFromToken(req);
+  if (userId) {
+    req.userId = userId;
+  }
+  next();
+};
