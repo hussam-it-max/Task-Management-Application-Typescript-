@@ -52,5 +52,47 @@ export class UserController{
         res.clearCookie(AUTH_COOKIE_NAME,clearAuthCookieOptions);
         res.status(StatusCodes.OK).json({message:"Logged out successfully"});
     }
+    public getMe=async (req:Request,res:Response):Promise<void>=>{
+        try{
+        const userId=req.userId;
+        if(!userId){
+            res.status(StatusCodes.UNAUTHORIZED).json({message:"Please log in "});
+            return;
+        }
+        const user=await this.userProvider.getCurrentUser(userId);
+        res.status(StatusCodes.OK).json({user});
+    }
+    catch(error){
+        if(error instanceof AppError){
+            if(error.statusCode===StatusCodes.UNAUTHORIZED){
+                res.clearCookie(AUTH_COOKIE_NAME,clearAuthCookieOptions);
+            }
+            res.status(error.statusCode).json({message:error.message});
+            return;
+        }
+res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({MESSAGE:"something went wrong"});
+    }
+}
+public getSession = async (req: Request, res: Response): Promise<void> => {
+    res.set("Cache-Control", "no-store");
+  if (!req.userId) {
+    res.status(StatusCodes.OK).json({ user: null });
+    return;
+  }
+
+  try {
+    const user = await this.userProvider.getCurrentUser(req.userId);
+    res.status(StatusCodes.OK).json({ user });
+  } catch (error) {
+    if (error instanceof AppError && error.statusCode === StatusCodes.UNAUTHORIZED) {
+      // Valid token, but the user no longer exists
+      res.clearCookie(AUTH_COOKIE_NAME, clearAuthCookieOptions);
+      res.status(StatusCodes.OK).json({ user: null });
+      return;
+    }
+    
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ message: "Something went wrong" });
+  }
+};
 
 }

@@ -1,19 +1,13 @@
-import { Button, ButtonLink } from "../../component/Button/Button";
-import { LaunchKey } from "../../component/LunchKey/LaunchKey";
+import { Button } from "../../component/Button/Button";
+import { useAuth } from "../auth/useAuth";
 
 export function TaskListPage() {
-  return (
-    <main style={{ padding: 48, display: "flex", gap: 64, flexWrap: "wrap", alignItems: "flex-start" }}>
-      {/* Landing page version */}
-<LaunchKey label="LAUNCH KEY">
-  <ButtonLink to="/login" variant="dark">Log in</ButtonLink>
-  <ButtonLink to="/register" variant="outlineDark">Create account</ButtonLink>
-</LaunchKey>
+  const { user, logout } = useAuth();
 
-<LaunchKey label="COMMANDER">
-  <strong style={{ fontSize: 18 }}>Ahmad</strong>
-  <Button variant="outlineDark">Log out</Button>
-</LaunchKey>
+  return (
+    <main style={{ padding: 32, display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
+      <h1>Welcome, commander {user?.username}</h1>
+      <Button variant="outline" onClick={logout}>Log out</Button>
     </main>
   );
 }

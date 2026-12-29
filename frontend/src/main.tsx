@@ -11,6 +11,7 @@ import './index.css'
 import App from './App.tsx'
 import "./index.css"
 import {BrowserRouter} from "react-router"
+import { AuthProvider } from "./features/auth/AuthProvider.tsx";
 
 const rootElement=document.getElementById("root");
 if(!rootElement){
@@ -20,7 +21,10 @@ if(!rootElement){
 createRoot(rootElement).render(
   <StrictMode>
     <BrowserRouter>
-    <App />
+    <AuthProvider>
+  <App />
+    </AuthProvider>
+  
     </BrowserRouter>
     
     
